@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhagya Laxmi Finance - Loan Management</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #fef2f2 0%, #ffffff 50%, #fef2f2 100%);
+    min-height: 100vh;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(220, 38, 38, 0.15);
+    box-shadow: 0 8px 32px rgba(220, 38, 38, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(220, 38, 38, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #DC2626 0%, #B91C1C 50%, #DC2626 100%);
+    background-size: 200% 100%;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-shine:hover {
+    background-position: 100% 0;
+    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .btn-shine::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn-shine:hover::before {
+    left: 100%;
+  }
+
+  .btn-delete {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #DC2626 0%, #991B1B 50%, #DC2626 100%);
+    background-size: 200% 100%;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-delete:hover {
+    background-position: 100% 0;
+    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+  }
+
+  .btn-delete::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn-delete:hover::before {
+    left: 100%;
+  }
+
+  .btn-icon-delete {
+    transition: all 0.3s ease;
+    color: #DC2626;
+    background: #fef2f2;
+  }
+
+  .btn-icon-delete:hover {
+    background: #DC2626;
+    color: white;
+    transform: scale(1.1);
+  }
+
+  .btn-outline {
+    border: 2px solid #DC2626;
+    color: #DC2626;
+    background: transparent;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline:hover {
+    background: #DC2626;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+  }
+
+  .input-focus {
+    transition: all 0.3s ease;
+    border: 2px solid #fca5a5;
+  }
+
+  .input-focus:focus {
+    border-color: #DC2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    outline: none;
+  }
+
+  .table-row-hover {
+    transition: all 0.2s ease;
+  }
+
+  .table-row-hover:hover {
+    background: linear-gradient(90deg, rgba(254, 242, 242, 0.5) 0%, rgba(255, 255, 255, 0.8) 100%);
+    transform: scale(1.01);
+  }
+
+  .fade-in {
+    animation: fadeIn 0.4s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .logo-glow {
+    filter: drop-shadow(0 0 8px rgba(220, 38, 38, 0.3));
+  }
+
+  .status-paid {
+    background: linear-gradient(135deg, #10b981, #059669);
+  }
+
+  .status-pending {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+  }
+
+  .status-overdue {
+    background: linear-gradient(135deg, #DC2626, #B91C1C);
+  }
+
+  .nav-link {
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #DC2626;
+    transition: width 0.3s ease;
+  }
+
+  .nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #fef2f2;
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #DC2626;
+    border-radius: 10px;
+  }
+
+  .modal-backdrop {
+    backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  @keyframes slideIn {
+    from { transform: translateX(500px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  .confirm-modal {
+    animation: fadeIn 0.3s ease;
+  }
+
+  .sync-indicator {
+    transition: all 0.3s ease;
+  }
+
+  .sync-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .5; }
+  }
+</style>
+</head>
+<body class="text-gray-800">
+
+<!-- Login Screen -->
+<div id="loginScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-red-50 via-white to-red-50">
+  <div class="glass-card rounded-3xl shadow-2xl max-w-md w-full p-8 sm:p-10">
+    <div class="text-center mb-8">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center logo-glow mb-4">
+        <i class="fas fa-coins text-white text-2xl"></i>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2">Bhagya Laxmi Finance</h1>
+      <p class="text-sm text-red-600 font-medium">Secure Loan Management System</p>
+    </div>
+    
+    <form id="loginForm" class="space-y-5">
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-1.5">Email Address</label>
+        <div class="relative">
+          <i class="fas fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+          <input type="email" id="loginEmail" required class="w-full pl-11 pr-4 py-3 rounded-lg input-focus bg-white" placeholder="admin@bhagyalaxmi.com">
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-1.5">Password</label>
+        <div class="relative">
+          <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+          <input type="password" id="loginPassword" required class="w-full pl-11 pr-4 py-3 rounded-lg input-focus bg-white" placeholder="Enter your password">
+        </div>
+      </div>
+      <button type="submit" class="w-full btn-shine text-white font-bold py-3.5 rounded-lg text-lg">
+        <i class="fas fa-sign-in-alt mr-2"></i>Login to Dashboard
+      </button>
+      <p id="loginError" class="text-center text-sm text-red-600 font-medium hidden"></p>
+      <div class="text-center">
+        <button type="button" id="toggleAuthBtn" class="text-sm text-red-600 font-semibold hover:underline">
+          New user? Create account
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Main App Container -->
+<div id="appContainer" class="hidden">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-2 border-red-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16 sm:h-20">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center logo-glow">
+            <i class="fas fa-coins text-white text-xl sm:text-2xl"></i>
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-gray-900">Bhagya Laxmi Finance</h1>
+            <p class="text-xs text-red-600 font-medium hidden sm:block">Premium Loan Management System</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-4">
+          <!-- Sync Status Indicator -->
+          <div id="syncIndicator" class="sync-indicator flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-50 border border-green-200">
+            <i class="fas fa-check-circle text-green-600 text-sm"></i>
+            <span class="text-xs font-semibold text-green-700">Synced</span>
+          </div>
+          <button id="dashboardBtn" class="nav-link active px-3 py-2 text-sm font-semibold text-red-600">
+            <i class="fas fa-home mr-1 sm:mr-2"></i><span class="hidden sm:inline">Dashboard</span>
+          </button>
+          <div class="relative group">
+            <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center text-white font-bold text-sm cursor-pointer">
+              <span id="userInitials">AD</span>
+            </div>
+            <div class="hidden group-hover:block absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-100 py-2">
+              <div class="px-4 py-2 border-b border-gray-100">
+                <p class="text-xs text-gray-500">Logged in as</p>
+                <p class="text-sm font-semibold text-gray-900 truncate" id="userEmail">admin@bhagyalaxmi.com</p>
+              </div>
+              <button id="logoutBtn" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 font-medium">
+                <i class="fas fa-sign-out-alt mr-2"></i>Logout
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main id="mainContent" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="fixed inset-0 z-30 bg-white/80 backdrop-blur-sm flex items-center justify-center">
+      <div class="text-center">
+        <div class="w-16 h-16 mx-auto mb-4 border-4 border-red-200 border-t-red-600 rounded-full animate-spin"></div>
+        <p class="text-red-600 font-semibold">Loading data from cloud...</p>
+      </div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashboardView" class="fade-in">
+      
+      <!-- Stats Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6 sm:mb-8">
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-500">Total Customers</p>
+              <p class="text-2xl sm:text-3xl font-bold text-gray-900 mt-1" id="totalCustomers">0</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center">
+              <i class="fas fa-users text-white text-xl"></i>
+            </div>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-500">Active Loans</p>
+              <p class="text-2xl sm:text-3xl font-bold text-gray-900 mt-1" id="activeLoans">0</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center">
+              <i class="fas fa-file-invoice-dollar text-white text-xl"></i>
+            </div>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-500">Total EMI Collected</p>
+              <p class="text-2xl sm:text-3xl font-bold text-gray-900 mt-1" id="totalCollected">₹0</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-700 flex items-center justify-center">
+              <i class="fas fa-check-circle text-white text-xl"></i>
+            </div>
+          </div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-gray-500">Pending Amount</p>
+              <p class="text-2xl sm:text-3xl font-bold text-gray-900 mt-1" id="pendingAmount">₹0</p>
+            </div>
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center">
+              <i class="fas fa-hourglass-half text-white text-xl"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Add Customer Form -->
+        <div class="lg:col-span-1">
+          <div class="glass-card rounded-2xl p-5 sm:p-6 sticky top-24">
+            <div class="flex items-center gap-2 mb-5">
+              <i class="fas fa-user-plus text-red-600 text-xl"></i>
+              <h2 class="text-xl font-bold text-gray-900">Add New Customer</h2>
+            </div>
+            <form id="customerForm" class="space-y-4">
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Customer Name *</label>
+                <input type="text" id="customerName" required class="w-full px-4 py-2.5 rounded-lg input-focus bg-white" placeholder="Enter full name">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Father Name *</label>
+                <input type="text" id="fatherName" required class="w-full px-4 py-2.5 rounded-lg input-focus bg-white" placeholder="Enter father's name">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Mobile Number *</label>
+                <input type="tel" id="mobileNumber" required pattern="[0-9]{10}" class="w-full px-4 py-2.5 rounded-lg input-focus bg-white" placeholder="10 digit number">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Vehicle Number *</label>
+                <input type="text" id="vehicleNumber" required class="w-full px-4 py-2.5 rounded-lg input-focus bg-white" placeholder="XX00XX0000">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Address *</label>
+                <textarea id="address" required rows="2" class="w-full px-4 py-2.5 rounded-lg input-focus bg-white resize-none" placeholder="Enter complete address"></textarea>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Loan Amount (₹) *</label>
+                <input type="number" id="loanAmount" required class="w-full px-4 py-2.5 rounded-lg input-focus bg-white" placeholder="Enter amount">
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Loan Date *</label>
+                  <input type="date" id="loanDate" required class="w-full px-4 py-2.5 rounded-lg input-focus bg-white">
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold text-gray-700 mb-1.5">Due Date *</label>
+                  <input type="date" id="dueDate" required class="w-full px-4 py-2.5 rounded-lg input-focus bg-white">
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1.5">EMI Amount (₹) *</label>
+                <input type="number" id="emiAmount" required class="w-full px-4 py-2.5 rounded-lg input-focus bg-white" placeholder="Monthly EMI">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Next EMI Date</label>
+                <input type="text" id="nextEmiDate" readonly class="w-full px-4 py-2.5 rounded-lg bg-gray-50 border-2 border-gray-200 text-gray-600" placeholder="Auto-calculated">
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Note / Remarks</label>
+                <textarea id="note" rows="2" class="w-full px-4 py-2.5 rounded-lg input-focus bg-white resize-none" placeholder="Additional remarks"></textarea>
+              </div>
+              <button type="submit" class="w-full btn-shine text-white font-bold py-3 rounded-lg">
+                <i class="fas fa-plus-circle mr-2"></i>Add Customer
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Customer List -->
+        <div class="lg:col-span-2">
+          <div class="glass-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-5">
+              <div class="flex items-center gap-2">
+                <i class="fas fa-list text-red-600 text-xl"></i>
+                <h2 class="text-xl font-bold text-gray-900">Customer Records</h2>
+              </div>
+              <div class="relative w-full sm:w-64">
+                <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                <input type="text" id="searchInput" placeholder="Search customer..." class="w-full pl-10 pr-4 py-2 rounded-lg input-focus bg-white">
+              </div>
+            </div>
+            <div class="overflow-x-auto custom-scrollbar">
+              <table class="w-full">
+                <thead>
+                  <tr class="border-b-2 border-red-100">
+                    <th class="text-left py-3 px-4 text-sm font-bold text-gray-700">Customer</th>
+                    <th class="text-left py-3 px-4 text-sm font-bold text-gray-700 hidden md:table-cell">Vehicle</th>
+                    <th class="text-left py-3 px-4 text-sm font-bold text-gray-700 hidden sm:table-cell">Mobile</th>
+                    <th class="text-left py-3 px-4 text-sm font-bold text-gray-700">Loan Amount</th>
+                    <th class="text-left py-3 px-4 text-sm font-bold text-gray-700 hidden lg:table-cell">Next EMI</th>
+                    <th class="text-center py-3 px-4 text-sm font-bold text-gray-700">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="customerTableBody">
+                </tbody>
+              </table>
+              <div id="noCustomers" class="text-center py-12 text-gray-500">
+                <i class="fas fa-folder-open text-4xl mb-3 text-gray-300"></i>
+                <p class="font-medium">No customers added yet</p>
+                <p class="text-sm">Add your first customer using the form</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail View -->
+    <div id="detailView" class="hidden fade-in">
+      <div class="flex flex-wrap items-center gap-3 mb-6">
+        <button id="backBtn" class="btn-shine text-white font-semibold px-5 py-2.5 rounded-lg">
+          <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+        </button>
+        <button id="deleteCustomerBtn" class="btn-delete text-white font-semibold px-5 py-2.5 rounded-lg">
+          <i class="fas fa-trash-alt mr-2"></i>Delete Customer
+        </button>
+      </div>
+      
+      <!-- Summary Box -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 mb-6">
+        <div class="glass-card rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-1">
+            <i class="fas fa-money-bill-wave text-red-600 text-sm"></i>
+            <p class="text-xs text-gray-500 font-medium">Total Loan</p>
+          </div>
+          <p class="text-lg font-bold text-gray-900" id="summaryTotalLoan">₹0</p>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-1">
+            <i class="fas fa-hand-holding-usd text-red-600 text-sm"></i>
+            <p class="text-xs text-gray-500 font-medium">EMI Amount</p>
+          </div>
+          <p class="text-lg font-bold text-gray-900" id="summaryEmiAmount">₹0</p>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-1">
+            <i class="fas fa-list-ol text-red-600 text-sm"></i>
+            <p class="text-xs text-gray-500 font-medium">Total EMIs</p>
+          </div>
+          <p class="text-lg font-bold text-gray-900" id="summaryTotalEmis">0</p>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-1">
+            <i class="fas fa-check-circle text-green-600 text-sm"></i>
+            <p class="text-xs text-gray-500 font-medium">Paid EMIs</p>
+          </div>
+          <p class="text-lg font-bold text-green-600" id="summaryPaidEmis">0</p>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-1">
+            <i class="fas fa-clock text-amber-600 text-sm"></i>
+            <p class="text-xs text-gray-500 font-medium">Remaining</p>
+          </div>
+          <p class="text-lg font-bold text-amber-600" id="summaryRemainingEmis">0</p>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-1">
+            <i class="fas fa-calendar-day text-red-600 text-sm"></i>
+            <p class="text-xs text-gray-500 font-medium">Next EMI</p>
+          </div>
+          <p class="text-sm font-bold text-red-600" id="summaryNextEmi">-</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Customer Details Card -->
+        <div class="lg:col-span-1">
+          <div class="glass-card rounded-2xl p-6 sticky top-24">
+            <div class="text-center mb-6">
+              <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center text-white text-2xl font-bold mb-3 shadow-lg">
+                <span id="detailInitials">JD</span>
+              </div>
+              <h2 class="text-2xl font-bold text-gray-900" id="detailName">John Doe</h2>
+              <p class="text-sm text-gray-500" id="detailFather">S/O Father Name</p>
+            </div>
+            
+            <div class="space-y-3">
+              <div class="flex items-start gap-3 p-3 rounded-lg bg-red-50 border border-red-100">
+                <i class="fas fa-mobile-alt text-red-600 mt-1"></i>
+                <div class="flex-1">
+                  <p class="text-xs text-gray-500 font-medium">Mobile Number</p>
+                  <div class="flex items-center justify-between gap-2">
+                    <p class="text-sm font-semibold text-gray-900" id="detailMobile">+91 00000 00000</p>
+                    <a id="callLink" href="tel:" class="text-red-600 hover:text-red-700"><i class="fas fa-phone"></i></a>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3 rounded-lg bg-red-50 border border-red-100">
+                <i class="fas fa-car text-red-600 mt-1"></i>
+                <div class="flex-1">
+                  <p class="text-xs text-gray-500 font-medium">Vehicle Number</p>
+                  <p class="text-sm font-semibold text-gray-900" id="detailVehicle">XX00XX0000</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3 rounded-lg bg-red-50 border border-red-100">
+                <i class="fas fa-map-marker-alt text-red-600 mt-1"></i>
+                <div class="flex-1">
+                  <p class="text-xs text-gray-500 font-medium">Address</p>
+                  <p class="text-sm font-semibold text-gray-900" id="detailAddress">Address here</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3 rounded-lg bg-red-50 border border-red-100">
+                <i class="fas fa-calendar-plus text-red-600 mt-1"></i>
+                <div class="flex-1">
+                  <p class="text-xs text-gray-500 font-medium">Loan Date</p>
+                  <p class="text-sm font-semibold text-gray-900" id="detailLoanDate">01/01/2024</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3 rounded-lg bg-red-50 border border-red-100">
+                <i class="fas fa-calendar-check text-red-600 mt-1"></i>
+                <div class="flex-1">
+                  <p class="text-xs text-gray-500 font-medium">Due Date</p>
+                  <p class="text-sm font-semibold text-gray-900" id="detailDueDate">01/01/2025</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3 rounded-lg bg-red-50 border border-red-100">
+                <i class="fas fa-calendar-day text-red-600 mt-1"></i>
+                <div class="flex-1">
+                  <p class="text-xs text-gray-500 font-medium">Next EMI Date</p>
+                  <p class="text-sm font-semibold text-red-600" id="detailNextEmiDate">-</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3 p-3 rounded-lg bg-red-50 border border-red-100">
+                <i class="fas fa-sticky-note text-red-600 mt-1"></i>
+                <div class="flex-1">
+                  <p class="text-xs text-gray-500 font-medium">Notes</p>
+                  <p class="text-sm text-gray-900" id="detailNote">No remarks</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EMI Schedule Table -->
+        <div class="lg:col-span-2">
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-center gap-2 mb-6">
+              <i class="fas fa-table text-red-600 text-xl"></i>
+              <h2 class="text-xl font-bold text-gray-900">Complete EMI Schedule</h2>
+            </div>
+            
+            <div class="overflow-x-auto custom-scrollbar">
+              <table class="w-full">
+                <thead>
+                  <tr class="border-b-2 border-red-100 bg-red-50">
+                    <th class="text-left py-3 px-4 text-xs font-bold text-gray-700 uppercase">EMI No</th>
+                    <th class="text-left py-3 px-4 text-xs font-bold text-gray-700 uppercase">EMI Amount</th>
+                    <th class="text-left py-3 px-4 text-xs font-bold text-gray-700 uppercase">Due Date</th>
+                    <th class="text-center py-3 px-4 text-xs font-bold text-gray-700 uppercase">Status</th>
+                    <th class="text-center py-3 px-4 text-xs font-bold text-gray-700 uppercase">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="emiTableBody" class="divide-y divide-gray-100">
+                </tbody>
+              </table>
+            </div>
+            
+            <div id="noEmiData" class="text-center py-8 text-gray-500 hidden">
+              <i class="fas fa-calendar-times text-3xl mb-2 text-gray-300"></i>
+              <p class="font-medium">No EMI schedule available</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div id="deleteModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+  <div class="confirm-modal bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border-t-4 border-red-600">
+    <div class="text-center mb-6">
+      <div class="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-4">
+        <i class="fas fa-exclamation-triangle text-red-600 text-2xl"></i>
+      </div>
+      <h3 class="text-xl font-bold text-gray-900 mb-2">Delete Customer</h3>
+      <p class="text-gray-600">Are you sure you want to delete this customer record?</p>
+      <p class="text-sm text-red-600 font-medium mt-2">This action cannot be undone.</p>
+    </div>
+    <div class="flex gap-3">
+      <button id="cancelDeleteBtn" class="flex-1 px-4 py-2.5 rounded-lg btn-outline font-semibold">
+        Cancel
+      </button>
+      <button id="confirmDeleteBtn" class="flex-1 px-4 py-2.5 rounded-lg btn-delete text-white font-semibold">
+        <i class="fas fa-trash-alt mr-2"></i>Delete
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="fixed bottom-6 right-6 bg-white border-l-4 border-green-600 rounded-lg shadow-2xl p-4 max-w-sm transform translate-x-[500px] transition-transform duration-300 z-50">
+  <div class="flex items-start gap-3">
+    <i id="toastIcon" class="fas fa-check-circle text-green-600 text-xl mt-0.5"></i>
+    <div class="flex-1">
+      <p class="font-bold text-gray-900" id="toastTitle">Success</p>
+      <p class="text-sm text-gray-600" id="toastMessage">Action completed</p>
+    </div>
+    <button onclick="window.hideToast()" class="text-gray-400 hover:text-gray-600">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+</div>
+
+<script type="module">
+  // ===== SUPABASE INTEGRATION =====
+  // Import Supabase JS Client via CDN
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+  /*
+  ===== SUPABASE DATABASE TABLE STRUCTURE =====
+  Create a table named 'customers' in your Supabase dashboard with the following schema:
+  
+  Table Name: customers
+  Columns:
+  - id: uuid (Primary Key, Default: gen_random_uuid())
+  - user_id: uuid (Foreign key to auth.users, not null)
+  - name: text (not null)
+  - father_name: text (not null)
+  - mobile: text (not null)
+  - vehicle: text (not null)
+  - address: text (not null)
+  - loan_amount: numeric (not null)
+  - loan_date: date (not null)
+  - due_date: date (not null)
+  - emi_amount: numeric (not null)
+  - note: text
+  - emis: jsonb (array of EMI objects, not null)
+  - created_at: timestamptz (Default: now())
+  - updated_at: timestamptz (Default: now())
+  
+  RLS Policies: Enable Row Level Security and add policy:
+  CREATE POLICY "Users can only access their own customers" ON customers
+  FOR ALL USING (auth.uid() = user_id);
+  
+  EMI JSONB Structure Example:
+  [
+    {
+      "id": "unique-id",
+      "date": "2024-01-01",
+      "amount": 5000,
+      "status": "pending|paid|overdue",
+      "paidDate": "2024-01-01" // null if not paid
+    }
+  ]
+  */
+
+  // ===== CONFIGURE SUPABASE - REPLACE WITH YOUR CREDENTIALS =====
+  // Get these from: Supabase Dashboard > Project Settings > API
+  const SUPABASE_URL = 'YOUR_SUPABASE_URL'; // "https://nnmjrwltfadrdwqbcdgm.supabase.co"
+  const SUPABASE_ANON_KEY = 'sb_publishable_w305wdAkfaukm60T39eUTw_kpg5lR7Y'; // 
+  
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  // State Management
+  let customers = [];
+  let currentCustomerId = null;
+  let customerToDelete = null;
+  let currentUser = null;
+  let isSignUpMode = false;
+  let realtimeChannel = null;
+
+  // ===== AUTHENTICATION =====
+  
+  // Check auth state on load
+  async function checkAuth() {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session) {
+      currentUser = session.user;
+      document.getElementById('userEmail').textContent = session.user.email;
+      document.getElementById('userInitials').textContent = getInitials(session.user.email.split('@')[0]);
+      showApp();
+      initRealtimeListener();
+      await fetchCustomers();
+    } else {
+      showLogin();
+    }
+  }
+
+  // Listen to auth changes
+  supabase.auth.onAuthStateChange((event, session) => {
+    if (event === 'SIGNED_IN' && session) {
+      currentUser = session.user;
+      document.getElementById('userEmail').textContent = session.user.email;
+      document.getElementById('userInitials').textContent = getInitials(session.user.email.split('@')[0]);
+      showApp();
+      initRealtimeListener();
+      fetchCustomers();
+    } else if (event === 'SIGNED_OUT') {
+      currentUser = null;
+      if (realtimeChannel) {
+        supabase.removeChannel(realtimeChannel);
+        realtimeChannel = null;
+      }
+      showLogin();
+    }
+  });
+
+  checkAuth();
+
+  // Login/Signup Form Handler
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+    const errorDiv = document.getElementById('loginError');
+    
+    try {
+      errorDiv.classList.add('hidden');
+      if (isSignUpMode) {
+        const { error } = await supabase.auth.signUp({ email, password });
+        if (error) throw error;
+        showToast('Success', 'Account created! Please check your email to confirm.', 'success');
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+      }
+    } catch (error) {
+      errorDiv.textContent = error.message;
+      errorDiv.classList.remove('hidden');
+    }
+  });
+
+  // Toggle between Login and Signup
+  document.getElementById('toggleAuthBtn').addEventListener('click', () => {
+    isSignUpMode = !isSignUpMode;
+    const btn = document.getElementById('loginForm').querySelector('button[type="submit"]');
+    const toggleBtn = document.getElementById('toggleAuthBtn');
+    if (isSignUpMode) {
+      btn.innerHTML = '<i class="fas fa-user-plus mr-2"></i>Create Account';
+      toggleBtn.textContent = 'Already have an account? Login';
+    } else {
+      btn.innerHTML = '<i class="fas fa-sign-in-alt mr-2"></i>Login to Dashboard';
+      toggleBtn.textContent = 'New user? Create account';
+    }
+  });
+
+  // Logout
+  document.getElementById('logoutBtn').addEventListener('click', async () => {
+    try {
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+      showToast('Success', 'Logged out successfully', 'success');
+    } catch (error) {
+      showToast('Error', 'Logout failed', 'error');
+    }
+  });
+
+  function showLogin() {
+    document.getElementById('loginScreen').classList.remove('hidden');
+    document.getElementById('appContainer').classList.add('hidden');
+    document.getElementById('loadingOverlay').style.display = 'none';
+  }
+
+  function showApp() {
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('appContainer').classList.remove('hidden');
+  }
+
+  // ===== SUPABASE REAL-TIME SYNC =====
+  
+  function initRealtimeListener() {
+    if (!currentUser) return;
+    
+    showSyncing();
+    
+    // Subscribe to changes on customers table
+    realtimeChannel = supabase
+      .channel('customers-changes')
+      .on('postgres_changes', 
+        { 
+          event: '*', 
+          schema: 'public', 
+          table: 'customers',
+          filter: `user_id=eq.${currentUser.id}`
+        }, 
+        (payload) => {
+          console.log('Real-time change:', payload);
+          fetchCustomers();
+          showSynced();
+        }
+      )
+      .subscribe((status) => {
+        if (status === 'SUBSCRIBED') {
+          console.log('Real-time subscription active');
+        }
+      });
+  }
+
+  // Fetch all customers
+  async function fetchCustomers() {
+    if (!currentUser) return;
+    
+    try {
+      showSyncing();
+      const { data, error } = await supabase
+        .from('customers')
+        .select('*')
+        .eq('user_id', currentUser.id)
+        .order('created_at', { ascending: false });
+      
+      if (error) throw error;
+      
+      customers = data || [];
+      updateDashboard();
+      showSynced();
+      document.getElementById('loadingOverlay').style.display = 'none';
+    } catch (error) {
+      console.error('Error fetching customers:', error);
+      showToast('Error', 'Failed to load data from cloud', 'error');
+      showSyncError();
+      document.getElementById('loadingOverlay').style.display = 'none';
+    }
+  }
+
+  function showSyncing() {
+    const indicator = document.getElementById('syncIndicator');
+    indicator.className = 'sync-indicator sync-pulse flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200';
+    indicator.innerHTML = '<i class="fas fa-sync-alt text-blue-600 text-sm animate-spin"></i><span class="text-xs font-semibold text-blue-700">Syncing...</span>';
+  }
+
+  function showSynced() {
+    const indicator = document.getElementById('syncIndicator');
+    indicator.className = 'sync-indicator flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-50 border border-green-200';
+    indicator.innerHTML = '<i class="fas fa-check-circle text-green-600 text-sm"></i><span class="text-xs font-semibold text-green-700">Synced</span>';
+  }
+
+  function showSyncError() {
+    const indicator = document.getElementById('syncIndicator');
+    indicator.className = 'sync-indicator flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-50 border border-red-200';
+    indicator.innerHTML = '<i class="fas fa-exclamation-circle text-red-600 text-sm"></i><span class="text-xs font-semibold text-red-700">Sync Error</span>';
+  }
+
+  // ===== SUPABASE CRUD OPERATIONS =====
+
+  // Add Customer to Supabase
+  async function addCustomerToSupabase(customerData) {
+    try {
+      showSyncing();
+      const { data, error } = await supabase
+        .from('customers')
+        .insert([{
+          user_id: currentUser.id,
+          ...customerData
+        }])
+        .select();
+      
+      if (error) throw error;
+      
+      showToast('Success', 'Customer added and synced to cloud!', 'success');
+      return data[0].id;
+    } catch (error) {
+      console.error('Error adding customer:', error);
+      showToast('Error', 'Failed to add customer: ' + error.message, 'error');
+      showSyncError();
+      throw error;
+    }
+  }
+
+  // Delete Customer from Supabase
+  async function deleteCustomerFromSupabase(customerId) {
+    try {
+      showSyncing();
+      const { error } = await supabase
+        .from('customers')
+        .delete()
+        .eq('id', customerId)
+        .eq('user_id', currentUser.id);
+      
+      if (error) throw error;
+      
+      showToast('Success', 'Customer deleted and synced to cloud!', 'success');
+    } catch (error) {
+      console.error('Error deleting customer:', error);
+      showToast('Error', 'Failed to delete customer', 'error');
+      showSyncError();
+      throw error;
+    }
+  }
+
+  // Update EMI Status in Supabase
+  async function updateEmiStatusInSupabase(customerId, emiId, status, paidDate) {
+    try {
+      showSyncing();
+      const customer = customers.find(c => c.id === customerId);
+      if (!customer) return;
+      
+      const updatedEmis = customer.emis.map(emi => 
+        emi.id === emiId ? { ...emi, status, paid_date: paidDate } : emi
+      );
+      
+      const { error } = await supabase
+        .from('customers')
+        .update({ 
+          emis: updatedEmis,
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', customerId)
+        .eq('user_id', currentUser.id);
+      
+      if (error) throw error;
+      
+      showToast('Success', 'EMI status updated and synced!', 'success');
+    } catch (error) {
+      console.error('Error updating EMI:', error);
+      showToast('Error', 'Failed to update EMI status', 'error');
+      showSyncError();
+      throw error;
+    }
+  }
+
+  // Utility Functions
+  function generateId() {
+    return Date.now().toString(36) + Math.random().toString(36).substr(2);
+  }
+
+  function formatDate(dateStr) {
+    const date = new Date(dateStr);
+    return date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+  }
+
+  function formatCurrency(amount) {
+    return new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0
+    }).format(amount);
+  }
+
+  function getInitials(name) {
+    return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+  }
+
+  function addMonths(date, months) {
+    const d = new Date(date);
+    d.setMonth(d.getMonth() + months);
+    return d.toISOString().split('T')[0];
+  }
+
+  function calculateNextEMIDate(loanDate, dueDate) {
+    const today = new Date();
+    const loan = new Date(loanDate);
+    const due = new Date(dueDate);
+    
+    if (today < loan) return loanDate;
+    
+    let nextDate = new Date(loan);
+    while (nextDate <= today && nextDate < due) {
+      nextDate.setMonth(nextDate.getMonth() + 1);
+    }
+    
+    return nextDate <= due ? nextDate.toISOString().split('T')[0] : dueDate;
+  }
+
+  function generateEMISchedule(loanDate, dueDate, emiAmount, paidCount = 0) {
+    const emis = [];
+    const loan = new Date(loanDate);
+    const due = new Date(dueDate);
+    let current = new Date(loan);
+    let count = 0;
+    
+    while (current <= due) {
+      const today = new Date();
+      let status = 'pending';
+      
+      if (count < paidCount) {
+        status = 'paid';
+      } else if (current < today) {
+        status = 'overdue';
+      }
+      
+      emis.push({
+        id: generateId(),
+        date: current.toISOString().split('T')[0],
+        amount: emiAmount,
+        status: status,
+        paid_date: status === 'paid' ? current.toISOString().split('T')[0] : null
+      });
+      
+      current.setMonth(current.getMonth() + 1);
+      count++;
+    }
+    
+    return emis;
+  }
+
+  // Auto-calculate Next EMI Date
+  document.getElementById('loanDate').addEventListener('change', updateNextEmi);
+  document.getElementById('dueDate').addEventListener('change', updateNextEmi);
+
+  function updateNextEmi() {
+    const loanDate = document.getElementById('loanDate').value;
+    const dueDate = document.getElementById('dueDate').value;
+    
+    if (loanDate && dueDate) {
+      const nextEmi = calculateNextEMIDate(loanDate, dueDate);
+      document.getElementById('nextEmiDate').value = formatDate(nextEmi);
+    }
+  }
+
+  // Form Submission
+  document.getElementById('customerForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const loanDate = document.getElementById('loanDate').value;
+    const dueDate = document.getElementById('dueDate').value;
+    const emiAmount = parseInt(document.getElementById('emiAmount').value);
+    
+    const customerData = {
+      name: document.getElementById('customerName').value,
+      father_name: document.getElementById('fatherName').value,
+      mobile: document.getElementById('mobileNumber').value,
+      vehicle: document.getElementById('vehicleNumber').value,
+      address: document.getElementById('address').value,
+      loan_amount: parseInt(document.getElementById('loanAmount').value),
+      loan_date: loanDate,
+      due_date: dueDate,
+      emi_amount: emiAmount,
+      note: document.getElementById('note').value,
+      emis: generateEMISchedule(loanDate, dueDate, emiAmount, 0)
+    };
+    
+    try {
+      await addCustomerToSupabase(customerData);
+      this.reset();
+      document.getElementById('nextEmiDate').value = '';
+    } catch (error) {
+      // Error already handled in addCustomerToSupabase
+    }
+  });
+
+  // Update Dashboard
+  function updateDashboard() {
+    updateStats();
+    renderCustomerTable();
+  }
+
+  function updateStats() {
+    document.getElementById('totalCustomers').textContent = customers.length;
+    
+    const activeLoans = customers.filter(c => {
+      return c.emis.some(e => e.status !== 'paid');
+    }).length;
+    document.getElementById('activeLoans').textContent = activeLoans;
+    
+    let totalCollected = 0;
+    let totalPending = 0;
+    
+    customers.forEach(customer => {
+      customer.emis.forEach(emi => {
+        if (emi.status === 'paid') {
+          totalCollected += emi.amount;
+        } else {
+          totalPending += emi.amount;
+        }
+      });
+    });
+    
+    document.getElementById('totalCollected').textContent = formatCurrency(totalCollected);
+    document.getElementById('pendingAmount').textContent = formatCurrency(totalPending);
+  }
+
+  // Render Customer Table
+  function renderCustomerTable() {
+    const tbody = document.getElementById('customerTableBody');
+    const noCustomers = document.getElementById('noCustomers');
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    
+    const filtered = customers.filter(c => 
+      c.name.toLowerCase().includes(searchTerm) ||
+      c.vehicle.toLowerCase().includes(searchTerm) ||
+      c.mobile.includes(searchTerm)
+    );
+    
+    if (filtered.length === 0) {
+      tbody.innerHTML = '';
+      noCustomers.style.display = 'block';
+      return;
+    }
+    
+    noCustomers.style.display = 'none';
+    tbody.innerHTML = filtered.map(customer => {
+      const nextEmi = customer.emis.find(e => e.status !== 'paid');
+      return `
+        <tr class="table-row-hover border-b border-gray-100">
+          <td class="py-4 px-4">
+            <button onclick="window.viewCustomer('${customer.id}')" class="text-left hover:text-red-600 transition cursor-pointer">
+              <p class="font-semibold text-gray-900">${customer.name}</p>
+              <p class="text-xs text-gray-500">S/O ${customer.father_name}</p>
+            </button>
+          </td>
+          <td class="py-4 px-4 hidden md:table-cell">
+            <p class="text-sm font-medium text-gray-700">${customer.vehicle}</p>
+          </td>
+          <td class="py-4 px-4 hidden sm:table-cell">
+            <div class="flex items-center gap-2">
+              <p class="text-sm text-gray-700">${customer.mobile}</p>
+              <a href="tel:${customer.mobile}" class="text-red-600 hover:text-red-700"><i class="fas fa-phone text-sm"></i></a>
+            </div>
+          </td>
+          <td class="py-4 px-4">
+            <p class="text-sm font-bold text-red-600">${formatCurrency(customer.loan_amount)}</p>
+          </td>
+          <td class="py-4 px-4 hidden lg:table-cell">
+            <p class="text-sm text-gray-700">${nextEmi ? formatDate(nextEmi.date) : 'Completed'}</p>
+          </td>
+          <td class="py-4 px-4">
+            <div class="flex items-center justify-center gap-2">
+              <button onclick="window.viewCustomer('${customer.id}')" class="px-3 py-2 text-xs font-semibold text-white rounded-lg btn-shine">
+                <i class="fas fa-eye mr-1"></i>View
+              </button>
+              <button onclick="window.showDeleteModal('${customer.id}')" class="w-9 h-9 rounded-lg btn-icon-delete flex items-center justify-center" title="Delete Customer">
+                <i class="fas fa-trash-alt text-sm"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // Search Functionality
+  document.getElementById('searchInput').addEventListener('input', renderCustomerTable);
+
+  // View Customer Details
+  window.viewCustomer = function(id) {
+    const customer = customers.find(c => c.id === id);
+    if (!customer) return;
+    
+    currentCustomerId = id;
+    
+    // Update customer details
+    document.getElementById('detailInitials').textContent = getInitials(customer.name);
+    document.getElementById('detailName').textContent = customer.name;
+    document.getElementById('detailFather').textContent = `S/O ${customer.father_name}`;
+    document.getElementById('detailMobile').textContent = customer.mobile;
+    document.getElementById('callLink').href = `tel:${customer.mobile}`;
+    document.getElementById('detailVehicle').textContent = customer.vehicle;
+    document.getElementById('detailAddress').textContent = customer.address;
+    document.getElementById('detailLoanDate').textContent = formatDate(customer.loan_date);
+    document.getElementById('detailDueDate').textContent = formatDate(customer.due_date);
+    document.getElementById('detailNote').textContent = customer.note || 'No remarks';
+    
+    // Update summary box
+    updateSummaryBox(customer);
+    
+    // Render EMI table
+    renderEMITable(customer);
+    
+    // Switch views
+    document.getElementById('dashboardView').classList.add('hidden');
+    document.getElementById('detailView').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Update Summary Box
+  function updateSummaryBox(customer) {
+    const totalEmis = customer.emis.length;
+    const paidEmis = customer.emis.filter(e => e.status === 'paid').length;
+    const remainingEmis = totalEmis - paidEmis;
+    const nextEmi = customer.emis.find(e => e.status !== 'paid');
+    
+    document.getElementById('summaryTotalLoan').textContent = formatCurrency(customer.loan_amount);
+    document.getElementById('summaryEmiAmount').textContent = formatCurrency(customer.emi_amount);
+    document.getElementById('summaryTotalEmis').textContent = totalEmis;
+    document.getElementById('summaryPaidEmis').textContent = paidEmis;
+    document.getElementById('summaryRemainingEmis').textContent = remainingEmis;
+    document.getElementById('summaryNextEmi').textContent = nextEmi ? formatDate(nextEmi.date) : 'Completed';
+    document.getElementById('detailNextEmiDate').textContent = nextEmi ? formatDate(nextEmi.date) : 'Completed';
+  }
+
+  // Render EMI Table with Action Button
+  function renderEMITable(customer) {
+    const tbody = document.getElementById('emiTableBody');
+    const noEmiData = document.getElementById('noEmiData');
+    
+    if (customer.emis.length === 0) {
+      tbody.innerHTML = '';
+      noEmiData.classList.remove('hidden');
+      return;
+    }
+    
+    noEmiData.classList.add('hidden');
+    tbody.innerHTML = customer.emis.map((emi, index) => {
+      const paidDate = emi.paid_date || emi.paidDate;
+      const statusClass = emi.status === 'paid' ? 'bg-green-100 text-green-700' : emi.status === 'overdue' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700';
+      const statusText = emi.status === 'paid' ? 'Paid' : emi.status === 'overdue' ? 'Overdue' : 'Pending';
+      
+      const actionBtn = emi.status === 'paid' 
+        ? `<span class="inline-flex items-center gap-1 text-xs font-semibold text-green-600">
+             <i class="fas fa-check-circle"></i> Completed
+           </span>`
+        : `<button onclick="window.markEmiAsPaid('${customer.id}', '${emi.id}')" class="px-3 py-1.5 text-xs font-semibold text-white rounded-lg btn-shine">
+             <i class="fas fa-check mr-1"></i>Mark as Paid
+           </button>`;
+      
+      return `
+        <tr class="hover:bg-red-50/50 transition">
+          <td class="py-3 px-4">
+            <p class="font-semibold text-gray-900">EMI #${index + 1}</p>
+          </td>
+          <td class="py-3 px-4">
+            <p class="font-bold text-gray-900">${formatCurrency(emi.amount)}</p>
+          </td>
+          <td class="py-3 px-4">
+            <p class="text-sm text-gray-700">${formatDate(emi.date)}</p>
+            ${paidDate ? `<p class="text-xs text-green-600">Paid: ${formatDate(paidDate)}</p>` : ''}
+          </td>
+          <td class="py-3 px-4 text-center">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold ${statusClass}">
+              ${statusText}
+            </span>
+          </td>
+          <td class="py-3 px-4 text-center">
+            ${actionBtn}
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // Mark EMI as Paid
+  window.markEmiAsPaid = async function(customerId, emiId) {
+    const customer = customers.find(c => c.id === customerId);
+    if (!customer) return;
+    
+    const emi = customer.emis.find(e => e.id === emiId);
+    if (!emi || emi.status === 'paid') return;
+    
+    const paidDate = new Date().toISOString().split('T')[0];
+    await updateEmiStatusInSupabase(customerId, emiId, 'paid', paidDate);
+  }
+
+  // Delete Customer Functionality
+  window.showDeleteModal = function(id) {
+    customerToDelete = id;
+    document.getElementById('deleteModal').classList.remove('hidden');
+  }
+
+  document.getElementById('cancelDeleteBtn').addEventListener('click', function() {
+    document.getElementById('deleteModal').classList.add('hidden');
+    customerToDelete = null;
+  });
+
+  document.getElementById('confirmDeleteBtn').addEventListener('click', async function() {
+    if (!customerToDelete) return;
+    
+    await deleteCustomer(customerToDelete);
+    document.getElementById('deleteModal').classList.add('hidden');
+    customerToDelete = null;
+  });
+
+  document.getElementById('deleteCustomerBtn').addEventListener('click', function() {
+    if (currentCustomerId) {
+      window.showDeleteModal(currentCustomerId);
+    }
+  });
+
+  async function deleteCustomer(id) {
+    const customer = customers.find(c => c.id === id);
+    if (!customer) return;
+    
+    await deleteCustomerFromSupabase(id);
+    
+    // If deleting from detail view, go back to dashboard
+    if (currentCustomerId === id) {
+      document.getElementById('detailView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.remove('hidden');
+      currentCustomerId = null;
+    }
+  }
+
+  // Back to Dashboard
+  document.getElementById('backBtn').addEventListener('click', function() {
+    document.getElementById('detailView').classList.add('hidden');
+    document.getElementById('dashboardView').classList.remove('hidden');
+    currentCustomerId = null;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.getElementById('dashboardBtn').addEventListener('click', function() {
+    document.getElementById('detailView').classList.add('hidden');
+    document.getElementById('dashboardView').classList.remove('hidden');
+    currentCustomerId = null;
+  });
+
+  // Toast Notification
+  function showToast(title, message, type = 'success') {
+    const toast = document.getElementById('toast');
+    const icon = document.getElementById('toastIcon');
+    
+    document.getElementById('toastTitle').textContent = title;
+    document.getElementById('toastMessage').textContent = message;
+    
+    if (type === 'success') {
+      icon.className = 'fas fa-check-circle text-green-600 text-xl mt-0.5';
+      toast.classList.remove('border-red-600');
+      toast.classList.add('border-green-600');
+    } else {
+      icon.className = 'fas fa-exclamation-circle text-red-600 text-xl mt-0.5';
+      toast.classList.remove('border-green-600');
+      toast.classList.add('border-red-600');
+    }
+    
+    toast.classList.remove('translate-x-[500px]');
+    setTimeout(hideToast, 3000);
+  }
+
+  window.hideToast = function() {
+    document.getElementById('toast').classList.add('translate-x-[500px]');
+  }
+
+  // Close modal on backdrop click
+  document.getElementById('deleteModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+      this.classList.add('hidden');
+      customerToDelete = null;
+    }
+  });
+</script>
+
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-product-id]");if(!a)return;e.preventDefault();var pid=a.getAttribute("data-product-id");if(pid)parent.postMessage({type:"ecto-artifact-link-click",productId:pid},"*")})})();</script>
+</body>
+</html>
